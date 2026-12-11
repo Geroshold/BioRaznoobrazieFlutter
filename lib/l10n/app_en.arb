@@ -29,5 +29,6 @@
   "errorServer": "Server error ({code})",
   "errorBadResponse": "The server sent an unexpected response",
   "actionRetry": "Retry",
-  "notSpecified": "Not specified"
+  "notSpecified": "Not specified",
+  "cacheBanner": "No connection. Showing saved data"
 }

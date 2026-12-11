@@ -29,5 +29,6 @@
   "errorServer": "Ошибка сервера ({code})",
   "errorBadResponse": "Сервер прислал непонятный ответ",
   "actionRetry": "Повторить",
-  "notSpecified": "Не указано"
+  "notSpecified": "Не указано",
+  "cacheBanner": "Нет связи с сервером. Показаны сохранённые данные"
 }

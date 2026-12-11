@@ -103,4 +103,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notSpecified => 'Not specified';
+
+  @override
+  String get cacheBanner => 'No connection. Showing saved data';
 }

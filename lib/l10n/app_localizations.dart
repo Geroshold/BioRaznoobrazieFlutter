@@ -277,6 +277,12 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Не указано'**
   String get notSpecified;
+
+  /// No description provided for @cacheBanner.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет связи с сервером. Показаны сохранённые данные'**
+  String get cacheBanner;
 }
 
 class _AppLocalizationsDelegate

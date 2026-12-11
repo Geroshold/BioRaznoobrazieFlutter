@@ -1,4 +1,4 @@
-﻿import 'dart:ui';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,11 +9,13 @@ import 'package:my_catalog/common/settings/settings_storage.dart';
 import 'package:my_catalog/common/theme/app_theme.dart';
 import 'package:my_catalog/common/theme/theme_cubit.dart';
 import 'package:my_catalog/features/taxon/data/api/taxon_api.dart';
+import 'package:my_catalog/features/taxon/data/data_sources/local_taxon_data_source.dart';
 import 'package:my_catalog/features/taxon/data/data_sources/network_taxon_data_source.dart';
 import 'package:my_catalog/features/taxon/data/taxon_repository.dart';
 import 'package:my_catalog/features/taxon/domain/i_taxon_repository.dart';
 import 'package:my_catalog/features/taxon/presentation/cubit/list/taxon_list_cubit.dart';
 import 'package:my_catalog/l10n/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class App extends StatelessWidget {
   const App({super.key, required this.settings});
@@ -22,11 +24,13 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final local = LocalTaxonDataSource(SharedPreferencesAsync());
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider<ITaxonRepository>(
           create: (_) => TaxonRepository(
             NetworkTaxonDataSource(TaxonApi(DioClient.create())),
+            local,
           ),
         ),
       ],

@@ -4,8 +4,9 @@ import 'package:my_catalog/common/widgets/app_scaffold.dart';
 import 'package:my_catalog/common/widgets/load_error_view.dart';
 import 'package:my_catalog/features/taxon/presentation/cubit/list/taxon_list_cubit.dart';
 import 'package:my_catalog/features/taxon/presentation/cubit/list/taxon_list_state.dart';
-import 'package:my_catalog/features/taxon/presentation/view/widgets/taxon_card.dart';
+import 'package:my_catalog/features/taxon/presentation/view/widgets/cache_banner.dart';
 import 'package:my_catalog/features/taxon/presentation/view/widgets/search_field.dart';
+import 'package:my_catalog/features/taxon/presentation/view/widgets/taxon_card.dart';
 import 'package:my_catalog/l10n/app_localizations.dart';
 
 class TaxonListScreen extends StatelessWidget {
@@ -24,6 +25,11 @@ class TaxonListScreen extends StatelessWidget {
             child: SearchField(
               onChanged: context.read<TaxonListCubit>().search,
             ),
+          ),
+          BlocSelector<TaxonListCubit, TaxonListState, bool>(
+            selector: (state) => state is TaxonListLoaded && state.fromCache,
+            builder: (context, fromCache) =>
+                fromCache ? const CacheBanner() : const SizedBox.shrink(),
           ),
           Expanded(
             child: BlocBuilder<TaxonListCubit, TaxonListState>(

@@ -102,4 +102,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notSpecified => 'Не указано';
+
+  @override
+  String get cacheBanner => 'Нет связи с сервером. Показаны сохранённые данные';
 }
