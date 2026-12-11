@@ -133,9 +133,8 @@ class _TaxonListScreenState extends State<TaxonListScreen> {
                           onRetry: cubit.retry,
                         ),
                       ),
-                      TaxonListLoaded(:final items) when items.isEmpty => Center(
-                        child: Text(l10n.searchEmpty),
-                      ),
+                      TaxonListLoaded(:final items) when items.isEmpty =>
+                        Center(child: Text(l10n.searchEmpty)),
                       TaxonListLoaded() => _TaxonList(state: state),
                     },
                   ),

@@ -24,10 +24,7 @@ class AppScaffold extends StatelessWidget {
         title: Text(AppLocalizations.of(context).appTitle),
         actions: [
           ...actions,
-          if (showGlobal) ...const [
-            LocaleToggleButton(),
-            ThemeToggleButton(),
-          ],
+          if (showGlobal) ...const [LocaleToggleButton(), ThemeToggleButton()],
         ],
       ),
       body: body,

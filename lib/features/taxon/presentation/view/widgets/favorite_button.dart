@@ -5,11 +5,7 @@ import 'package:my_catalog/features/taxon/presentation/cubit/favorites/favorites
 import 'package:my_catalog/l10n/app_localizations.dart';
 
 class FavoriteButton extends StatelessWidget {
-  const FavoriteButton({
-    super.key,
-    required this.taxon,
-    this.compact = false,
-  });
+  const FavoriteButton({super.key, required this.taxon, this.compact = false});
 
   final TaxonModel taxon;
   final bool compact;
