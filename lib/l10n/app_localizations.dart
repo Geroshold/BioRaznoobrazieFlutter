@@ -278,11 +278,11 @@ abstract class AppLocalizations {
   /// **'Не указано'**
   String get notSpecified;
 
-  /// No description provided for @cacheBanner.
+  /// No description provided for @actionOpenFavorites.
   ///
   /// In ru, this message translates to:
-  /// **'Нет связи с сервером. Показаны сохранённые данные'**
-  String get cacheBanner;
+  /// **'Избранное'**
+  String get actionOpenFavorites;
 
   /// No description provided for @actionAddFavorite.
   ///
@@ -301,6 +301,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'В избранном пока пусто. Нажмите звезду на странице записи'**
   String get favoritesEmpty;
+
+  /// No description provided for @cacheBanner.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет связи с сервером. Показаны сохранённые данные'**
+  String get cacheBanner;
+
+  /// No description provided for @selectRecordHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите запись в списке'**
+  String get selectRecordHint;
 
   /// No description provided for @actionExportFavorites.
   ///
@@ -323,7 +335,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportNotSupported.
   ///
   /// In ru, this message translates to:
-  /// **'На этой платформе вкспорт файла недоступен'**
+  /// **'На этой платформе экспорт файла недоступен'**
   String get exportNotSupported;
 
   /// No description provided for @exportFailed.

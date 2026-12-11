@@ -105,7 +105,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notSpecified => 'Not specified';
 
   @override
-  String get cacheBanner => 'No connection. Showing saved data';
+  String get actionOpenFavorites => 'Favorites';
 
   @override
   String get actionAddFavorite => 'Add to favorites';
@@ -116,6 +116,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get favoritesEmpty =>
       'No favorites yet. Tap the star on a record page';
+
+  @override
+  String get cacheBanner => 'No connection. Showing saved data';
+
+  @override
+  String get selectRecordHint => 'Select a record in the list';
 
   @override
   String get actionExportFavorites => 'Export favorites';
