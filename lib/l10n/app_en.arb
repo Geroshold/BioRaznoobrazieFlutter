@@ -30,5 +30,13 @@
   "errorBadResponse": "The server sent an unexpected response",
   "actionRetry": "Retry",
   "notSpecified": "Not specified",
-  "cacheBanner": "No connection. Showing saved data"
+    "cacheBanner": "No connection. Showing saved data",
+  "actionAddFavorite": "Add to favorites",
+  "actionRemoveFavorite": "Remove from favorites",
+  "favoritesEmpty": "No favorites yet. Tap the star on a record page",
+  "actionExportFavorites": "Export favorites",
+  "exportSavedTo": "File saved: {path}",
+  "exportDownloaded": "File handed to the browser, check Downloads",
+  "exportNotSupported": "File export is not available on this platform",
+  "exportFailed": "Could not save the file: {reason}"
 }

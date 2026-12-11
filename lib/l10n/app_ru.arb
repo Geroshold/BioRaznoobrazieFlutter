@@ -30,5 +30,27 @@
   "errorBadResponse": "Сервер прислал непонятный ответ",
   "actionRetry": "Повторить",
   "notSpecified": "Не указано",
-  "cacheBanner": "Нет связи с сервером. Показаны сохранённые данные"
+  "cacheBanner": "Нет связи с сервером. Показаны сохранённые данные",
+ "actionAddFavorite": "Добавить в избранное",
+  "actionRemoveFavorite": "Убрать из избранного",
+  "favoritesEmpty": "В избранном пока пусто. Нажмите звезду на странице записи",
+  "actionExportFavorites": "Экспортировать избранное",
+  "exportSavedTo": "Файл сохранён: {path}",
+  "@exportSavedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "exportDownloaded": "Файл отдан браузеру, он в загрузках",
+  "exportNotSupported": "На этой платформе вкспорт файла недоступен",
+  "exportFailed": "Не удалось сохранить файл: {reason}",
+  "@exportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
 }
