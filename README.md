@@ -16,7 +16,7 @@ flutter run -d windows
 
 Второй таргет:
 - Windows: `flutter run -d windows`
-- Android (при необходимости): проверьте `flutter devices` и запустите `flutter run -d <device_id>`
+- Android: проверьте `flutter devices` и запустите `flutter run -d <device_id>`
 
 ## Проверка ARB
 

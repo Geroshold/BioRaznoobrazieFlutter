@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_catalog/common/navigation/app_router.dart';
+import 'package:my_catalog/common/network/load_exception.dart';
 import 'package:my_catalog/common/platform/export_result.dart';
 import 'package:my_catalog/common/widgets/app_scaffold.dart';
 import 'package:my_catalog/common/widgets/load_error_view.dart';
@@ -113,12 +114,19 @@ class _TaxonListScreenState extends State<TaxonListScreen> {
               ],
             ),
           ),
-          if (!_showFavorites)
-            BlocSelector<TaxonListCubit, TaxonListState, bool>(
-              selector: (state) => state is TaxonListLoaded && state.fromCache,
-              builder: (context, fromCache) =>
-                  fromCache ? const CacheBanner() : const SizedBox.shrink(),
-            ),
+          BlocBuilder<TaxonListCubit, TaxonListState>(
+            builder: (context, state) {
+              final showBanner = switch (state) {
+                TaxonListLoaded(:final fromCache) => fromCache,
+                TaxonListFailure(:final error) =>
+                  _showFavorites &&
+                  (error is NoConnectionException ||
+                      error is TimeoutLoadException),
+                TaxonListLoading() => false,
+              };
+              return showBanner ? const CacheBanner() : const SizedBox.shrink();
+            },
+          ),
           Expanded(
             child: _showFavorites
                 ? _FavoritesList(query: _favoritesQuery)
@@ -133,8 +141,9 @@ class _TaxonListScreenState extends State<TaxonListScreen> {
                           onRetry: cubit.retry,
                         ),
                       ),
-                      TaxonListLoaded(:final items) when items.isEmpty =>
-                        Center(child: Text(l10n.searchEmpty)),
+                      TaxonListLoaded(:final items) when items.isEmpty => Center(
+                        child: Text(l10n.searchEmpty),
+                      ),
                       TaxonListLoaded() => _TaxonList(state: state),
                     },
                   ),
