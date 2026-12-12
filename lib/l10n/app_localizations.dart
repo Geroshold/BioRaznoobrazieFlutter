@@ -277,6 +277,72 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Не указано'**
   String get notSpecified;
+
+  /// No description provided for @actionOpenFavorites.
+  ///
+  /// In ru, this message translates to:
+  /// **'Избранное'**
+  String get actionOpenFavorites;
+
+  /// No description provided for @actionAddFavorite.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить в избранное'**
+  String get actionAddFavorite;
+
+  /// No description provided for @actionRemoveFavorite.
+  ///
+  /// In ru, this message translates to:
+  /// **'Убрать из избранного'**
+  String get actionRemoveFavorite;
+
+  /// No description provided for @favoritesEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'В избранном пока пусто. Нажмите звезду на странице записи'**
+  String get favoritesEmpty;
+
+  /// No description provided for @cacheBanner.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет связи с сервером. Показаны сохранённые данные'**
+  String get cacheBanner;
+
+  /// No description provided for @selectRecordHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите запись в списке'**
+  String get selectRecordHint;
+
+  /// No description provided for @actionExportFavorites.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспортировать избранное'**
+  String get actionExportFavorites;
+
+  /// No description provided for @exportSavedTo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файл сохранён: {path}'**
+  String exportSavedTo(String path);
+
+  /// No description provided for @exportDownloaded.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файл отдан браузеру, он в загрузках'**
+  String get exportDownloaded;
+
+  /// No description provided for @exportNotSupported.
+  ///
+  /// In ru, this message translates to:
+  /// **'На этой платформе экспорт файла недоступен'**
+  String get exportNotSupported;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось сохранить файл: {reason}'**
+  String exportFailed(String reason);
 }
 
 class _AppLocalizationsDelegate

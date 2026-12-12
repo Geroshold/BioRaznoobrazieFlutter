@@ -3,31 +3,56 @@
   "appTitle": "Каталог видов",
   "actionToggleTheme": "Переключить тему",
   "taxonNumber": "No. {number}",
-  "actionBack" : "Назад",
-  "actionToggleLanguage" : "Переключить язык",
-  "rankKingdom" : "Царство",
-  "rankPhylum" : "Тип",
-  "rankClass" : "Класс",
-  "rankOrder" : "Отряд",
-  "rankFamily" : "Семейство",
-  "rankGenus" : "Род",
-  "rankSpecies" : "Вид",
-  "rankUnknown" : "Неизвестный",
+  "actionBack": "Назад",
+  "actionToggleLanguage": "Переключить язык",
+  "rankKingdom": "Царство",
+  "rankPhylum": "Тип",
+  "rankClass": "Класс",
+  "rankOrder": "Отряд",
+  "rankFamily": "Семейство",
+  "rankGenus": "Род",
+  "rankSpecies": "Вид",
+  "rankUnknown": "Неизвестный",
   "sectionDescription": "Описание",
   "sectionChildren": "Дочерние таксоны",
-  "detailNotFound" : "Таксон не был найден",
-  "pageNotFound" : "Страница не найдена",
+  "detailNotFound": "Таксон не был найден",
+  "pageNotFound": "Страница не найдена",
   "detailCanonicalName": "Каноническое название",
   "detailDescendants": "Количество потомков",
   "childrenEmpty": "Дочерних таксонов нет",
   "searchHint": "Поиск по имени",
   "actionClearSearch": "Очистить поиск",
-  "searchEmpty" : "Ничего не найдено",
+  "searchEmpty": "Ничего не найдено",
   "errorNoConnection": "Нет связи с сервером. Проверьте интернет",
   "errorTimeout": "Сервер долго не отвечает",
   "errorNotFound": "Такой записи нет",
   "errorServer": "Ошибка сервера ({code})",
   "errorBadResponse": "Сервер прислал непонятный ответ",
   "actionRetry": "Повторить",
-  "notSpecified": "Не указано"
+  "notSpecified": "Не указано",
+  "actionOpenFavorites": "Избранное",
+  "actionAddFavorite": "Добавить в избранное",
+  "actionRemoveFavorite": "Убрать из избранного",
+  "favoritesEmpty": "В избранном пока пусто. Нажмите звезду на странице записи",
+  "cacheBanner": "Нет связи с сервером. Показаны сохранённые данные",
+  "selectRecordHint": "Выберите запись в списке",
+  "actionExportFavorites": "Экспортировать избранное",
+  "exportSavedTo": "Файл сохранён: {path}",
+  "@exportSavedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "exportDownloaded": "Файл отдан браузеру, он в загрузках",
+  "exportNotSupported": "На этой платформе экспорт файла недоступен",
+  "exportFailed": "Не удалось сохранить файл: {reason}",
+  "@exportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
 }

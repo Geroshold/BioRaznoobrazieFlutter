@@ -102,4 +102,42 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notSpecified => 'Не указано';
+
+  @override
+  String get actionOpenFavorites => 'Избранное';
+
+  @override
+  String get actionAddFavorite => 'Добавить в избранное';
+
+  @override
+  String get actionRemoveFavorite => 'Убрать из избранного';
+
+  @override
+  String get favoritesEmpty =>
+      'В избранном пока пусто. Нажмите звезду на странице записи';
+
+  @override
+  String get cacheBanner => 'Нет связи с сервером. Показаны сохранённые данные';
+
+  @override
+  String get selectRecordHint => 'Выберите запись в списке';
+
+  @override
+  String get actionExportFavorites => 'Экспортировать избранное';
+
+  @override
+  String exportSavedTo(String path) {
+    return 'Файл сохранён: $path';
+  }
+
+  @override
+  String get exportDownloaded => 'Файл отдан браузеру, он в загрузках';
+
+  @override
+  String get exportNotSupported => 'На этой платформе экспорт файла недоступен';
+
+  @override
+  String exportFailed(String reason) {
+    return 'Не удалось сохранить файл: $reason';
+  }
 }
