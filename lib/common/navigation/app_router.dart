@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_catalog/common/layout/adaptive_shell.dart';
 import 'package:my_catalog/common/widgets/app_scaffold.dart';
-import 'package:my_catalog/features/taxon/presentation/view/favorites_screen.dart';
 import 'package:my_catalog/features/taxon/presentation/view/taxon_children_screen.dart';
 import 'package:my_catalog/features/taxon/presentation/view/taxon_detail_screen.dart';
 import 'package:my_catalog/features/taxon/presentation/view/taxon_home_screen.dart';
@@ -10,7 +9,6 @@ import 'package:my_catalog/l10n/app_localizations.dart';
 
 abstract final class AppRoutes {
   static const String list = '/';
-  static const String favorites = '/favorites';
   static String detail(int key) => '/taxon/$key';
   static String children(int parentKey) => '/taxon/$parentKey/children';
 }
@@ -33,11 +31,6 @@ abstract final class AppRouter {
               pageBuilder: (context, state) =>
                   _page(state, const TaxonHomeScreen()),
               routes: [
-                GoRoute(
-                  path: 'favorites',
-                  pageBuilder: (context, state) =>
-                      _page(state, const FavoritesScreen()),
-                ),
                 GoRoute(
                   path: 'taxon/:key',
                   pageBuilder: (context, state) {
