@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_catalog/common/layout/adaptive_shell.dart';
 import 'package:my_catalog/common/widgets/app_scaffold.dart';
 import 'package:my_catalog/features/taxon/presentation/view/taxon_children_screen.dart';
 import 'package:my_catalog/features/taxon/presentation/view/taxon_detail_screen.dart';
-import 'package:my_catalog/features/taxon/presentation/view/taxon_list_screen.dart';
+import 'package:my_catalog/features/taxon/presentation/view/taxon_home_screen.dart';
 import 'package:my_catalog/l10n/app_localizations.dart';
 
 abstract final class AppRoutes {
@@ -22,34 +23,45 @@ abstract final class AppRouter {
     return GoRouter(
       initialLocation: AppRoutes.list,
       routes: [
-        GoRoute(
-          path: AppRoutes.list,
-          pageBuilder: (context, state) =>
-              _page(state, const TaxonListScreen()),
+        ShellRoute(
+          builder: (context, state, child) => AdaptiveShell(child: child),
           routes: [
             GoRoute(
-              path: 'taxon/:key',
-              pageBuilder: (context, state) {
-                final key = int.tryParse(state.pathParameters['key']!);
-                return _page(
-                  state,
-                  key == null
-                      ? const _NotFoundScreen()
-                      : TaxonDetailScreen(taxonKey: key),
-                );
-              },
+              path: AppRoutes.list,
+              pageBuilder: (context, state) =>
+                  _page(state, const TaxonHomeScreen()),
               routes: [
                 GoRoute(
-                  path: 'children',
+                  path: 'taxon/:key',
                   pageBuilder: (context, state) {
                     final key = int.tryParse(state.pathParameters['key']!);
                     return _page(
                       state,
                       key == null
                           ? const _NotFoundScreen()
-                          : TaxonChildrenScreen(parentKey: key),
+                          : TaxonDetailScreen(
+                              key: ValueKey(key),
+                              taxonKey: key,
+                            ),
                     );
                   },
+                  routes: [
+                    GoRoute(
+                      path: 'children',
+                      pageBuilder: (context, state) {
+                        final key = int.tryParse(state.pathParameters['key']!);
+                        return _page(
+                          state,
+                          key == null
+                              ? const _NotFoundScreen()
+                              : TaxonChildrenScreen(
+                                  key: ValueKey(key),
+                                  parentKey: key,
+                                ),
+                        );
+                      },
+                    ),
+                  ],
                 ),
               ],
             ),

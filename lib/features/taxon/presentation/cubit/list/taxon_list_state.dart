@@ -17,12 +17,14 @@ final class TaxonListLoaded extends TaxonListState {
     this.isLoadingMore = false,
     this.hasReachedMax = false,
     this.loadMoreError,
+    this.fromCache = false,
   });
 
   final List<TaxonModel> items;
   final bool isLoadingMore;
   final bool hasReachedMax;
   final LoadException? loadMoreError;
+  final bool fromCache;
 
   TaxonListLoaded copyWith({
     String? query,
@@ -31,6 +33,7 @@ final class TaxonListLoaded extends TaxonListState {
     bool? hasReachedMax,
     LoadException? loadMoreError,
     bool clearLoadMoreError = false,
+    bool? fromCache,
   }) {
     return TaxonListLoaded(
       query: query ?? this.query,
@@ -40,6 +43,7 @@ final class TaxonListLoaded extends TaxonListState {
       loadMoreError: clearLoadMoreError
           ? null
           : (loadMoreError ?? this.loadMoreError),
+      fromCache: fromCache ?? this.fromCache,
     );
   }
 }

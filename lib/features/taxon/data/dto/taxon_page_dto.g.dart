@@ -22,12 +22,3 @@ TaxonPageDto _$TaxonPageDtoFromJson(Map<String, dynamic> json) =>
       );
       return val;
     });
-
-Map<String, dynamic> _$TaxonPageDtoToJson(TaxonPageDto instance) =>
-    <String, dynamic>{
-      'offset': instance.offset,
-      'limit': instance.limit,
-      'endOfRecords': instance.endOfRecords,
-      'count': instance.count,
-      'results': instance.results,
-    };

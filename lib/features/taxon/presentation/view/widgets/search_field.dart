@@ -2,26 +2,39 @@ import 'package:flutter/material.dart';
 import 'package:my_catalog/l10n/app_localizations.dart';
 
 class SearchField extends StatefulWidget {
-  const SearchField({super.key, required this.onChanged});
+  const SearchField({super.key, required this.onChanged, this.controller});
 
   final ValueChanged<String> onChanged;
+  final TextEditingController? controller;
 
   @override
   State<SearchField> createState() => _SearchFieldState();
 }
 
 class _SearchFieldState extends State<SearchField> {
-  late final TextEditingController _controller;
+  late TextEditingController _controller;
+  late bool _ownsController;
 
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController();
+    _ownsController = widget.controller == null;
+    _controller = widget.controller ?? TextEditingController();
+  }
+
+  @override
+  void didUpdateWidget(covariant SearchField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      if (_ownsController) _controller.dispose();
+      _ownsController = widget.controller == null;
+      _controller = widget.controller ?? TextEditingController();
+    }
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    if (_ownsController) _controller.dispose();
     super.dispose();
   }
 

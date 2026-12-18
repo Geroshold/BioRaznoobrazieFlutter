@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:my_catalog/common/network/load_exception.dart';
 import 'package:my_catalog/features/taxon/domain/i_taxon_repository.dart';
+import 'package:my_catalog/features/taxon/domain/taxon_page_model.dart';
 import 'package:my_catalog/features/taxon/presentation/cubit/list/taxon_list_state.dart';
 
 class TaxonListCubit extends Cubit<TaxonListState> {
@@ -17,14 +18,25 @@ class TaxonListCubit extends Cubit<TaxonListState> {
     emit(loading);
 
     try {
-      final items = parentKey == null
-          ? await _repository.getTaxons(offset: 0, limit: _limit)
-          : await _repository.getChildren(parentKey!);
+      final TaxonPageModel page;
+      if (parentKey == null) {
+        page = await _repository.getTaxons(offset: 0, limit: _limit);
+      } else {
+        final children = await _repository.getChildren(parentKey!);
+        page = TaxonPageModel(items: children, fromCache: false);
+      }
       if (isClosed || !identical(state, loading)) return;
 
-      final reachedMax = parentKey != null || items.length < _limit;
+      final reachedMax = parentKey != null || page.items.length < _limit;
 
-      emit(TaxonListLoaded(query: '', items: items, hasReachedMax: reachedMax));
+      emit(
+        TaxonListLoaded(
+          query: '',
+          items: page.items,
+          hasReachedMax: reachedMax,
+          fromCache: page.fromCache,
+        ),
+      );
     } on LoadException catch (error) {
       if (isClosed || !identical(state, loading)) return;
       emit(TaxonListFailure(query: '', error: error));
@@ -76,27 +88,34 @@ class TaxonListCubit extends Cubit<TaxonListState> {
     emit(loading);
 
     try {
-      final nextItems = await _repository.getTaxons(
+      final nextPage = await _repository.getTaxons(
         offset: currentState.items.length,
         limit: _limit,
       );
 
       if (isClosed || !identical(state, loading)) return;
 
-      if (nextItems.isEmpty) {
-        emit(currentState.copyWith(isLoadingMore: false, hasReachedMax: true));
+      if (nextPage.items.isEmpty) {
+        emit(
+          loading.copyWith(
+            isLoadingMore: false,
+            hasReachedMax: true,
+            fromCache: currentState.fromCache || nextPage.fromCache,
+          ),
+        );
       } else {
         emit(
-          currentState.copyWith(
-            items: [...currentState.items, ...nextItems],
+          loading.copyWith(
+            items: [...currentState.items, ...nextPage.items],
             isLoadingMore: false,
-            hasReachedMax: nextItems.length < _limit,
+            hasReachedMax: nextPage.items.length < _limit,
+            fromCache: currentState.fromCache || nextPage.fromCache,
           ),
         );
       }
     } on LoadException catch (error) {
       if (isClosed || !identical(state, loading)) return;
-      emit(currentState.copyWith(isLoadingMore: false, loadMoreError: error));
+      emit(loading.copyWith(isLoadingMore: false, loadMoreError: error));
     }
   }
 }

@@ -24,17 +24,6 @@ TaxonDto _$TaxonDtoFromJson(Map<String, dynamic> json) =>
       return val;
     });
 
-Map<String, dynamic> _$TaxonDtoToJson(TaxonDto instance) => <String, dynamic>{
-  'key': instance.key,
-  'scientificName': instance.scientificName,
-  'canonicalName': instance.canonicalName,
-  'rank': instance.rank,
-  'parentKey': instance.parentKey,
-  'numDescendants': instance.numDescendants,
-  'kingdom': instance.kingdom,
-  'phylum': instance.phylum,
-};
-
 DescriptionDto _$DescriptionDtoFromJson(Map<String, dynamic> json) =>
     $checkedCreate('DescriptionDto', json, ($checkedConvert) {
       final val = DescriptionDto(
@@ -42,6 +31,3 @@ DescriptionDto _$DescriptionDtoFromJson(Map<String, dynamic> json) =>
       );
       return val;
     });
-
-Map<String, dynamic> _$DescriptionDtoToJson(DescriptionDto instance) =>
-    <String, dynamic>{'description': instance.description};
